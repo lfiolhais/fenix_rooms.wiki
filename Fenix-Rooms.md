@@ -1,3 +1,4 @@
+# Introduction
 Fenix Rooms is a room management web service for IST using the `FenixEDU` API.
 The service allows an administrator to add rooms to the service to be used by
 students. Students are shown a list of available rooms and are able to

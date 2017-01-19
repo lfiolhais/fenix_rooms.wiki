@@ -4,3 +4,6 @@
 2. [REST API](REST-API)
  1. [Server](REST-API#server)
   1. [GET](REST-API#get)
+  2. [POST](REST-API#post)
+  3. [DELETE](REST-API#delete)
+ 2. [Database](REST-API#database)

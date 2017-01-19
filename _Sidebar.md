@@ -1,0 +1,6 @@
+1. [Fenix Rooms](Fenix-Rooms)
+ 1. [Introduction](Fenix-Rooms#introduction)
+ 2. [System Architecture](Fenix-Rooms#system-architecture)
+2. [REST API](REST-API)
+ 1. [Server](REST-API#server)
+  1. [GET](REST-API#get)

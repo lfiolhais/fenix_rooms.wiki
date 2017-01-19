@@ -7,6 +7,7 @@ check-in/out to a particular room.
 The system uses a three tiered and layered system as shown by the following
 image.
 
+![System Architecture](system-architecture.png)
 
 # REST API
 This section describes the REST API endpoints for both the server and the

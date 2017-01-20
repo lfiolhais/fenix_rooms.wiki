@@ -318,7 +318,7 @@ following JSON object:
   }
   ```
 
-  * 400 Bad Request => The required parameters are missing.
+  * 400 Bad Request => One or more of the required parameters are missing.
   * 500 Internal Server Error => The POST request fails or reading the body
   fails.
   * 404 Not Found => The `user_id` or `room_id` isn't present in the database.
@@ -339,13 +339,15 @@ following JSON object:
 ## DELETE
 * `check_out` => This endpoint allows a user to check-out of a certain room
   inside the database with a `room_id` and `user_id`. The JSON object to be sent
-  is the same as the one in `POST /api/check_in`. There are five responses
-  possible. A 400 Bad Request is sent when either parameter is missing. A 500
-  Internal Server Error is sent when the DELETE request fails or when reading
-  the response body fails. A 404 Not Found is sent when the requested `user_id`
-  `room_id` pair to be deleted doesn't exist. A 503 Service Unavailable is sent
-  when the database failed to process the request. Finally, if the request is
-  processed successfully a 200 Ok response is sent with an empty body.
+  is the same as the one in `POST /api/check_in`.
+
+  * 400 Bad Request => One or more of the required parameters are missing.
+  * 500 Internal Server Error => The DELETE request fails or reading the
+  response body fails.
+  * 404 Not Found => The requested `user_id`, `room_id` pair to be deleted
+  doesn't exist.
+  * 503 Service Unavailable => The database failed to process the request.
+  * 200 Ok => No body is returned.
 
 # Database
 <!-- LF: não esquecer que só estou a descrever o error handling do servidor

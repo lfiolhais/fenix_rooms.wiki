@@ -15,12 +15,12 @@ error code and the following JSON object:
 ```
 
 ## GET
-* `spaces` => There are three possible responses. A 503 Service Unavailable
-  response means that the `FenixEDU` API didn't manage to process the request. A
-  500 Internal Server Error can happen when the GET request fails, when reading
-  the message body fails or when the JSON response fails to be processed. A 200
-  Ok response by the API will return all the top level spaces and a JSON of the
-  type:
+* `spaces` => Get the all top level spaces from IST.
+  * 503 Service Unavailable => The `FenixEDU` API didn't manage to process the
+    request.
+  * 500 Internal Server Error => The GET request fails, reading the message body
+    fails or the JSON response fails to be processed.
+  * 200 Ok => Returns all the top level spaces and a JSON of the type:
 
   ```json
   [
@@ -42,14 +42,15 @@ error code and the following JSON object:
   The parameter `id` contains the unique identifier to the space with name
   `name`.
 
-* `id/<id:int>` => The endpoint requires a space `id` to be provided, the same
-  `id` given by the `FenixEDU` API. There are four possible responses. A 503
-  Service Unavailable response means that the `FenixEDU` API didn't manage to
-  process the request. A 404 Not Found response which means that the provided
-  `id` isn't in the database. A 500 Internal Server Error can happen when the
-  GET request fails, when reading the message body fails or when the JSON
-  response fails to be processed. And a 200 Ok response by the API will return a
-  JSON object of the type:
+* `id/<id:int>` => Gets the space JSON object with the specified `id`, the same
+  `id` given by the `FenixEDU` API.
+  * 503 Service Unavailable => The `FenixEDU` API didn't manage to process the
+  request.
+  * 404 Not Found => The provided `id` isn't in the `FenixEDU` Space API
+  database.
+  * 500 Internal Server Error => The GET request fails, reading the message body
+  fails or the JSON response fails to be processed.
+  * 200 Ok => Returns a JSON object of the type:
 
   ```json
   {
@@ -86,11 +87,11 @@ error code and the following JSON object:
   `capacity` parameter is provided by the `FenixEDU` Space API.
 
 * `rooms` => The endpoint fetches from the database the list of rooms available.
-   There are three possible responses. A 500 Internal Server Error can happen
-   when the GET request fails or when reading the message body fails. A 503
-   Service Unavailable response means that the database didn't manage to process
-   the request. And a 200 Ok response by the API will return a JSON object of
-   the type:
+   * 500 Internal Server Error => The GET request fails or reading the message
+   body fails.
+   * 503 Service Unavailable => The database didn't manage to process the
+   request.
+   * 200 Ok => Returns a JSON object of the type:
 
   ```json
   [
@@ -137,13 +138,14 @@ error code and the following JSON object:
   | 'ú'  |     'u'      |
   | 'ç'  |     'c'      |
 
-  There are three possible responses. A 500 Internal Server error occurs when
-  the JSON objects fail to be processed, when a GET request fails or when the
-  contents of the body can't be read. A 503 Service Unavailable response means
-  that the `FenixEDU` API didn't manage to process the request. A 404 Not Found
-  occurs when a name on the path isn't found in the contained spaces of its
-  parent. Finally, a 200 Ok response will return the same type of JSON object as
-  the endpoint `id/<id:int>`.
+  * 500 Internal Server Error => The JSON objects fail to be processed, a GET
+  request fails or the contents of the body can't be read.
+  * 503 Service Unavailable => The `FenixEDU` API didn't manage to process the
+  request.
+  * 404 Not Found => A name on the path isn't found in the contained spaces of
+  its parent.
+  * 200 Ok => Returns the same type of JSON object as the endpoint
+  `id/<id:int>`.
 
 ## POST
 * `create_user` => The endpoint creates a user in the database with the provided
@@ -157,13 +159,14 @@ error code and the following JSON object:
   }
   ```
 
-  There are five possible responses. A 400 Bad Request means that there is no
-  `username` field in the body. A 500 Internal Server Error occurs when the POST
-  request fails or when reading the body fails. A 422 Unprocessable Entity
-  occurs when the username is already present in the database. A 503 Service
-  Unavailable response means that the database didn't manage to process the
-  request. Finally, a 200 Ok response is sent with the a JSON object of the
-  type:
+  * 400 Bad Request => The `username` wasn't sent.
+  * 500 Internal Server Error => The POST request fails or reading the body
+  fails.
+  * 422 Unprocessable Entity => The `username` is already present in the
+  database.
+  * 503 Service Unavailable => The database didn't manage to process the
+  request.
+  * 200 Ok => Returns a JSON object of the type:
 
   ```json
   {
@@ -188,16 +191,20 @@ error code and the following JSON object:
   The `user_id` parameter is used to verify if the user has admin rights to
   create a room. In this project there is only one administrator and it has
   `user_id = 0`. When a non-zero `user_id` tries to perform this action a 401
-  Unauthorized response is sent. If the user has permission to create a room
-  there are five responses possible. A 400 Bad Request is sent if any required
-  field is missing. A 500 Internal Server Error is sent when the JSON object
-  processing fails, when the POST request fails or when reading the body fails.
-  A 503 Service Unavailable response means that the database didn't manage to
-  process the request. A 404 Not Found is sent when the given `fenix_id` isn't a
-  room or doesn't exist in the `FenixEDU` database. A 422 Unprocessable Entity
-  response means that the room already exists in the database. Finally, a 200 Ok
-  response is sent with a JSON object of the type:
+  Unauthorized response is sent.
 
+  * 400 Bad Request => One or more required parameters are missing.
+  * 500 Internal Server Error => The JSON object processing fails, the POST
+  request fails or reading the body fails.
+  * 503 Service Unavailable => The database didn't manage to process the
+  request.
+  * 404 Not Found => The given `fenix_id` isn't a room or doesn't exist in the
+  `FenixEDU` database.
+  * 422 Unprocessable Entity => The room specified by `fenix_id` already exists
+    in the database.
+  * 200 Ok => Returns a JSON object of the type:
+
+  <!-- este id é mesmo necessário? -->
  ```json
  {
     "id": 3,
@@ -219,15 +226,16 @@ error code and the following JSON object:
   }
   ```
 
-  There are six responses possible. A 400 Bad Request is sent when either of the
-  required parameters are missing. A 500 Internal Server Error is sent when the
-  POST request fails or when reading the body fails. A 404 Not Found is sent
-  when either the `user_id` or `room_id` isn't present in the database. A 503
-  Service Unavailable is sent when the database can't process the request. A 422
-  Unprocessable Entity is sent when a `user_id` tries to check-in into a room
-  that he is already checked-in. Finally, if the request is processed
-  successfully a 200 Ok response is sent with a JSON object of the type:
+  * 400 Bad Request => The required parameters are missing.
+  * 500 Internal Server Error => The POST request fails or reading the body
+  fails.
+  * 404 Not Found => The `user_id` or `room_id` isn't present in the database.
+  * 503 Service Unavailable => The database can't process the request.
+  * 422 Unprocessable Entity => The `user_id` is already checked-in into the
+    room.
+  * 200 Ok => Returns a JSON object of the type:
 
+  <!-- este id é mesmo necessário? -->
   ```json
   {
     "id": 5,

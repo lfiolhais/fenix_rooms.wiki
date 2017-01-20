@@ -95,7 +95,8 @@ when the parameter `containedSpaces` is empty.
 
 # Server
 The server provides an abstraction layer over `FenixEDU` Spaces API and the
-database with seven REST endpoints (all prefixed with `/api/`). All error
+database. Seven REST endpoints (all prefixed with `/api/`) are provided for the
+client to interface with the database and the `FenixEDU` Spaces API. All error
 responses (non 200 Ok) are sent using the appropriate error code and the
 following JSON object:
 
@@ -198,7 +199,7 @@ following JSON object:
 
   The parameter `capacity` contains the maximum number of students allow in the
   room at the same time, the parameter `location` has the name of the room, the
-  paramenter `fill` shows the number of students currently checked-in in the
+  parameter `fill` shows the number of students currently checked-in in the
   room and `fenix-id` has the room unique identifier.
 
 * `path/<my_path>` => This endpoint allows the user to browse the `FenixEDU` API
@@ -336,7 +337,7 @@ following JSON object:
   ```
 
 ## DELETE
-* `check_out` => This endpoint allows a user to check-out of a certan room
+* `check_out` => This endpoint allows a user to check-out of a certain room
   inside the database with a `room_id` and `user_id`. The JSON object to be sent
   is the same as the one in `POST /api/check_in`. There are five responses
   possible. A 400 Bad Request is sent when either parameter is missing. A 500

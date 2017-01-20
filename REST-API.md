@@ -179,9 +179,9 @@ error code and the following JSON object:
   ```json
   {
     "location": "C11",
-    "capacity": 58,
-    "fenix_id": 2448131362449,
-    "user_id": 4
+    "capacity": "58",
+    "fenix_id": "2448131362449",
+    "user_id": "4"
   }
   ```
 
@@ -195,8 +195,8 @@ error code and the following JSON object:
   A 503 Service Unavailable response means that the database didn't manage to
   process the request. A 404 Not Found is sent when the given `fenix_id` isn't a
   room or doesn't exist in the `FenixEDU` database. A 422 Unprocessable Entity
-  response means that the room alaready exists in the database. Finally, a 200
-  Ok response is sent with a JSON object of the type:
+  response means that the room already exists in the database. Finally, a 200 Ok
+  response is sent with a JSON object of the type:
 
  ```json
  {
@@ -208,6 +208,47 @@ error code and the following JSON object:
   }
   ```
 
+* `check_in` => This endpoint allows a user to check-in at a certain room inside
+  the database with a `room_id` and `user_id`. The JSON object sent must be of
+  the type:
+
+  ```json
+  {
+    "user_id": "2",
+    "room_id": "2448131363664"
+  }
+  ```
+
+  There are six responses possible. A 400 Bad Request is sent when either of the
+  required parameters are missing. A 500 Internal Server Error is sent when the
+  POST request fails or when reading the body fails. A 404 Not Found is sent
+  when either the `user_id` or `room_id` isn't present in the database. A 503
+  Service Unavailable is sent when the database can't process the request. A 422
+  Unprocessable Entity is sent when a `user_id` tries to check-in into a room
+  that he is already checked-in. Finally, if the request is processed
+  successfully a 200 Ok response is sent with a JSON object of the type:
+
+  ```json
+  {
+    "id": 5,
+    "user_id": 2,
+    "room_id": 2448131363664
+  }
+  ```
+
 ## DELETE
+* `check_out` => This endpoint allows a user to check-out of a certan room
+  inside the database with a `room_id` and `user_id`. The JSON object to be sent
+  is the same as the one in `POST /api/check_in`. There are five responses
+  possible. A 400 Bad Request is sent when either parameter is missing. A 500
+  Internal Server Error is sent when the DELETE request fails or when reading
+  the response body fails. A 404 Not Found is sent when the requested `user_id`
+  `room_id` pair to be deleted doesn't exist. A 503 Service Unavailable is sent
+  when the database failed to process the request. Finally, if the request is
+  processed successfully a 200 Ok response is sent with an empty body.
 
 # Database
+<!-- LF: não esquecer que só estou a descrever o error handling do servidor
+  por exemplo se for enviado uma string em vez de um número no post request é da
+  responsabilidade da BD de verfificar se o conteúdo que foi enviado está
+  correcto -->

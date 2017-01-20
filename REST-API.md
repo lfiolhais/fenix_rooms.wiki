@@ -1,7 +1,97 @@
 This section describes the REST API endpoints for both the server and the
 database. The `FenixEDU` spaces API is also described.
 
-# FenixEDU API
+# FenixEDU Spaces API
+The `FenixEDU` spaces API has two endpoints:
+* `https://fenix.tecnico.ulisboa.pt/api/fenix/v1/spaces/`,
+* `https://fenix.tecnico.ulisboa.pt/api/fenix/v1/spaces/<id>`.
+
+The first endpoint returns a vector of all top level spaces.
+
+```json
+[ {
+  "type" : "CAMPUS",
+  "id" : "2448131392438",
+  "name" : "Tecnológico e Nuclear"
+}, {
+  "type" : "CAMPUS",
+  "id" : "2448131360897",
+  "name" : "Alameda"
+}, {
+  "type" : "CAMPUS",
+  "id" : "2448131360898",
+  "name" : "Taguspark"
+} ]
+```
+
+The second endpoint requires an `id`. The `id` is an unique identifier for a
+particular space. A generic space will return a JSON object of the type:
+
+```json
+{
+  "type" : "BUILDING",
+  "id" : "2448131361060",
+  "name" : "Pavilhão Central",
+  "topLevelSpace" : {
+    "type" : "CAMPUS",
+    "id" : "2448131360897",
+    "name" : "Alameda"
+  },
+  "containedSpaces" : [ {
+    "type" : "FLOOR",
+    "id" : "2448131361062",
+    "name" : "0",
+    "topLevelSpace" : {
+      "type" : "CAMPUS",
+      "id" : "2448131360897",
+      "name" : "Alameda"
+    }
+  }, {
+    "type" : "FLOOR",
+    "id" : "2448131361068",
+    "name" : "2",
+    "topLevelSpace" : {
+      "type" : "CAMPUS",
+      "id" : "2448131360897",
+      "name" : "Alameda"
+    }
+  }, {
+    "type" : "FLOOR",
+    "id" : "2448131361065",
+    "name" : "1",
+    "topLevelSpace" : {
+      "type" : "CAMPUS",
+      "id" : "2448131360897",
+      "name" : "Alameda"
+    }
+  }, {
+    "type" : "FLOOR",
+    "id" : "2448131361061",
+    "name" : "-1",
+    "topLevelSpace" : {
+      "type" : "CAMPUS",
+      "id" : "2448131360897",
+      "name" : "Alameda"
+    }
+  } ],
+  "parentSpace" : {
+    "type" : "CAMPUS",
+    "id" : "2448131360897",
+    "name" : "Alameda"
+  }
+}
+```
+
+There are four `type`s of spaces: "CAMPUS", "BUILDING", "FLOOR" and "ROOM". A
+space of type "ROOM" has three additional parameters:
+* `capacity` => the maximum number of people for an exam or a class,
+* `description` => description of a space,
+* `events` => vector of events in that room.
+
+Unfortunately, the data in `FenixEDU`s database in one campus isn't stored
+following the same structure as the two other campi. Therefore, we can't rely on
+`type` to assert if a space is a room. As a result, a space is considered a room
+when the parameter `containedSpaces` is empty.
 
 # Server
 The server provides seven REST endpoints for the clients to use all prefixed

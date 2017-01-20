@@ -94,9 +94,10 @@ following the same structure as the two other campi. Therefore, we can't rely on
 when the parameter `containedSpaces` is empty.
 
 # Server
-The server provides seven REST endpoints for the clients to use all prefixed
-with `/api/`. All error responses (non 200 Ok) are sent using the appropriate
-error code and the following JSON object:
+The server provides an abstraction layer over `FenixEDU` Spaces API and the
+database with seven REST endpoints (all prefixed with `/api/`). All error
+responses (non 200 Ok) are sent using the appropriate error code and the
+following JSON object:
 
 ```json
 {

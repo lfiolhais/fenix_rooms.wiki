@@ -88,7 +88,7 @@ space of type "ROOM" has three additional parameters:
 * `description` => description of a space,
 * `events` => vector of events in that room.
 
-Unfortunately, the data in `FenixEDU`s database in one campus isn't stored
+Unfortunately, the data in `FenixEDU`'s database in one campus isn't stored
 following the same structure as the two other campi. Therefore, we can't rely on
 `type` to assert if a space is a room. As a result, a space is considered a room
 when the parameter `containedSpaces` is empty.

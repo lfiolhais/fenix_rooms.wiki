@@ -19,7 +19,7 @@ The server accepts connections into a worker pool with a customizable number of
 threads and passes the request to the handler. In Pencil the number of worker
 threads is set by the amount of available cores.
 
-The client is implemented using Hyper to perform REST calls.
+<!-- TODO: The client is implemented using Hyper to perform REST calls. -->
 
 # Browser
 The browser code is written in JavaScript.

@@ -106,7 +106,7 @@ following JSON object:
 }
 ```
 
-## GET
+## GET<a name="get-server"/>
 * `spaces` => Get the all top level spaces from IST.
   * 503 Service Unavailable => The `FenixEDU` API didn't manage to process the
     request.
@@ -239,7 +239,7 @@ following JSON object:
   * 200 Ok => Returns the same type of JSON object as the endpoint
   `id/<id:int>`.
 
-## POST
+## POST<a name="post-server"/>
 * `create_user` => The endpoint creates a user in the database with the provided
   `username` in the body. If multiple `username` fields are present the first
   will be selected. The request to the server must be a JSON object of the
@@ -336,7 +336,7 @@ following JSON object:
   }
   ```
 
-## DELETE
+## DELETE<a name="delete-server"/>
 * `check_out` => This endpoint allows a user to check-out of a certain room
   inside the database with a `room_id` and `user_id`. The JSON object to be sent
   is the same as the one in `POST /api/check_in`.

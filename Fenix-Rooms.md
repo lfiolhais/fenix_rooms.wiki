@@ -20,14 +20,6 @@ all tiers uses JSON as the message format.
 The presentation logic resides only in the client, the application logic is in
 the server, which is stateless, and the data logic is in the database server.
 
-# Technologies/Libraries
-
-## Server/Client
-
-## Browser
-
-## Database
-
 # User Interface
 
 ## Browser

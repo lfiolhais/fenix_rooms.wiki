@@ -7,3 +7,7 @@
     2. [POST](REST-API#post)
     3. [DELETE](REST-API#delete)
   2. [Database](REST-API#database)
+3. [Technologies & Libraries](Technologies-&-Libraries)
+  1. [Client/Server](Technologies-&-Libraries#client/server)
+  2. [Browser](Technologies-&-Libraries#browser)
+  3. [Database](Technologies-&-Libraries#database)

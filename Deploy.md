@@ -4,13 +4,13 @@ using [Heroku](https://www.heroku.com/).
 
 # Local
 
-## Server
+## Server<a name="server-local"/>
 
-## Database
+## Database<a name="database-local"/>
 
 # Cloud
 
-## Server
+## Server<a name="server-cloud"/>
 The server is implemented in Rust and deployed in Heroku. To deploy the server
 follow these steps:
 
@@ -19,22 +19,19 @@ Heroku CLI and login.
 ```
 $ heroku login
 ```
-
 2. Clone the repository to your computer and cd into it.
 ```
 $ git clone https://github.com/lfiolhais/fenix_rooms.git && cd fenix_rooms
 ```
-
 3. Create the app. Rust isn't officially supported by heroku so a
 custom [buildpack](https://github.com/emk/heroku-buildpack-rust) is required.
 ```
 $ heroku create --buildpack
 https://github.com/emk/heroku-buildpack-rust.git
 ```
-
 4. Deploying the server can be done using
 ```
 $ git push heroku master
 ```
 
-## Database
+## Database<a name="database-cloud"/>

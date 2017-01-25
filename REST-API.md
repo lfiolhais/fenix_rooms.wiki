@@ -241,8 +241,7 @@ following JSON object:
 
 ## POST<a name="post-server"/>
 * `create_user` => The endpoint creates a user in the database with the provided
-  `username` in the body. If multiple `username` fields are present the first
-  will be selected. The request to the server must be a JSON object of the
+  `username` in the body. The request to the server must be a JSON object of the
   type:
 
   ```json

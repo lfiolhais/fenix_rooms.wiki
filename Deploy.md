@@ -16,18 +16,18 @@ The following tools will be installed:
 * `rustc` => Rust compiler,
 * `cargo` => Rust build tool.
 
-Currently the server can only be built using Rust nightly. This is due to the
+Currently the server can only be built using Rust beta. This is due to the
 usage of macros from the Serde library to ease the processing of JSON objects.
-This is the only feature used from the nightly compiler. This feature is
+This is the only feature used from the beta compiler. This feature is
 stabilized and it will be release in the next stable update on the 2nd of
 February.
 
-To install the nightly compiler run `rustup install nightly` and to always use
-nightly in the project folder run `rustup override set nighlty`. From now on
-every Rust tool will use its nightly version when called from the project's
-directory. To build the server run `cargo build` and to execute it run `cargo
-run`. The server will start on address `127.0.0.1` on port `8080`. To generate
-the documentation locally run `cargo docs --no-deps`.
+To install the beta compiler run `rustup install beta` and to always use beta in
+the project folder run `rustup override set beta`. From now on every Rust tool
+will use its beta version when called from the project's directory. To build
+the server run `cargo build` and to execute it run `cargo run`. The server will
+start on address `127.0.0.1` on port `8080`. To generate the documentation
+locally run `cargo docs --no-deps`.
 
 ## Database<a name="database-local"/>
 

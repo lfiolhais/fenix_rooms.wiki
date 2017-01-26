@@ -364,7 +364,7 @@ following JSON object:
   }
   ```
 
-## GET
+## GET<a name="get-db"/>
 * `rooms` => The endpoint fetches from the database the list of rooms available.
    * 500 Internal Server Error => Database error
    * 200 Ok => Returns a JSON object of the type:
@@ -386,7 +386,7 @@ following JSON object:
   the parameter `fill` shows the number of students currently checked-in in the
   room and `fenix-id` has the room unique identifier.
 
-## POST
+## POST<a name="post-db"/>
 * `users` => Creates a user in the database. The JSON object that should be sent
   is:
 
@@ -464,7 +464,7 @@ following JSON object:
   ```
 
 
-## DELETE
+## DELETE<a name="delete-db"/>
 * `checkins` => This endpoint allows a user to check-out of a certain room
   inside the database with a `room_id` and `user_id`. The JSON object to be sent
   is the same as the one in `POST checkins`.

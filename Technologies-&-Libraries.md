@@ -26,7 +26,9 @@ threads is set by the amount of available cores.
 <!-- TODO: The client is implemented using Hyper to perform REST calls. -->
 
 # Browser
-The browser code is written in JavaScript.
+The browser code is written in JavaScript. We'll make special use of [Ajax](https://developer.mozilla.org/en-US/docs/AJAX) in order to make requests to the server.
 
 # Database
-The database is written in [Ruby](https://www.ruby-lang.org/en/).
+The database is written using [Ruby](https://www.ruby-lang.org/en/) and [PostgreSQL](https://www.postgresql.org/). Ruby is a dynamic, reflective, object-oriented, general-purpose programming language, it is also open-sourced. Its main objective is to balance functional programming with imperative programming. We’ll make use of [Ruby on Rails](http://rubyonrails.org/), which is a server-side web application framework. Rails is a model-view-controller (MVC) framework, providing several tools to make the process of creating web apps more agile. Since this is simply an endpoint to be used for the database and we will not be serving html pages, we will not make use of the View part of Rails.
+Ruby libraries are what is called Gems. We’ll be using the ‘rails’, [‘puma’](https://github.com/puma/puma) and [‘pg’](https://deveiate.org/code/pg/) Gems. ‘rails’ as we said is server-side web application framework, ‘puma’ is the actual server that will be running the application and ‘pg’ is the PostgreSQL gem that will enable some abstraction when interacting with the actual database.
+

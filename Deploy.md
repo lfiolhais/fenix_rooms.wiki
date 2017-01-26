@@ -30,6 +30,22 @@ start on address `127.0.0.1` on port `8080`. To generate the documentation
 locally run `cargo docs --no-deps`.
 
 ## Database<a name="database-local"/>
+To build and use the database locally you have to install ruby, you can do so by following the installation process at the [ruby](https://www.ruby-lang.org/en/downloads/) official page.
+
+Afterwards all you have to do is clone the repository and install the required gems.
+```
+git clone https://github.com/FranciscoMLeal/asint-ruby.git && cd asint-ruby
+```
+
+```
+bundle install
+```
+
+To run the server locally all you have to do is
+
+```
+rails server
+```
 
 # Cloud
 This subsection describes steps to deploy the server and database in the cloud
@@ -67,3 +83,13 @@ $ git push heroku master
 ```
 
 ## Database<a name="database-cloud"/>
+Assuming that you have already cloned the database repository and installed the heroku CLI as it was mentioned in the previous steps, all you have to do is.
+
+```
+$ heroku create
+```
+
+And
+```
+$ git push heroku master
+```

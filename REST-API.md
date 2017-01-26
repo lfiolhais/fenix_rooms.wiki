@@ -197,9 +197,9 @@ following JSON object:
   ]
   ```
 
-  The parameter `capacity` contains the maximum number of students allow in the
-  room at the same time, the parameter `location` has the name of the room, the
-  parameter `fill` shows the number of students currently checked-in in the
+  The parameter `capacity` contains the maximum number of students allowed in
+  the room at the same time, the parameter `location` has the name of the room,
+  the parameter `fill` shows the number of students currently checked-in in the
   room and `fenix-id` has the room unique identifier.
 
 * `path/<my_path>` => This endpoint allows the user to browse the `FenixEDU` API
@@ -349,7 +349,128 @@ following JSON object:
   * 200 Ok => No body is returned.
 
 # Database
-<!-- LF: não esquecer que só estou a descrever o error handling do servidor
-  por exemplo se for enviado uma string em vez de um número no post request é da
+<!-- LF: não esquecer que só estou a descrever o error handling do servidor por
+  exemplo se for enviado uma string em vez de um número no post request é da
   responsabilidade da BD de verfificar se o conteúdo que foi enviado está
   correcto -->
+
+  The database provides endpoints to create users, rooms, and perform
+  check-ins/outs. All error responses (non 200 Ok) are sent using the
+  appropriate error code and the following JSON object:
+
+  ```json
+  {
+    "error": "Message"
+  }
+  ```
+
+## GET
+* `rooms` => The endpoint fetches from the database the list of rooms available.
+   * 500 Internal Server Error => Database error
+   * 200 Ok => Returns a JSON object of the type:
+
+  ```json
+  [
+    {
+      "id": 1,
+      "location": "F2",
+      "capacity": 66,
+      "fill": 0,
+      "fenix_id": 2448131363664
+    }
+  ]
+  ```
+
+  The parameter `capacity` contains the maximum number of students allowed in
+  the room at the same time, the parameter `location` has the name of the room,
+  the parameter `fill` shows the number of students currently checked-in in the
+  room and `fenix-id` has the room unique identifier.
+
+## POST
+* `users` => Creates a user in the database. The JSON object that should be sent
+  is:
+
+  ```json
+  {
+    "username": "John"
+  }
+  ```
+
+  * 500 Internal Server Error => Database error
+  * 400 Bad Request => `username` parameter wasn't sent
+  * 422 Unprocessable Entity => Username already exists
+  * 200 Ok => Returns an object of the type:
+
+  ```json
+  {
+    "id": 4,
+    "username": "John"
+  }
+  ```
+
+* `rooms` => Creates a room in the database with the specified `fenix_id`,
+  `capacity` and `location`. The request to the server must be a JSON object of
+  the type:
+
+  ```json
+  {
+    "location": "C11",
+    "capacity": "58",
+    "fenix_id": "2448131362449",
+  }
+  ```
+
+  * 500 Internal Server Error => Database error
+  * 400 Bad Request => one or more parameters weren't sent
+  * 422 Unprocessable Entity => `fenix_id` already exists
+  * 200 Ok => Returns an object of the type:
+
+  <!-- este id é mesmo necessário? -->
+  ```json
+  {
+      "id": 3,
+      "location": "FA2",
+      "capacity": 0,
+      "fill": 0,
+      "fenix_id": 2448131363666
+    }
+    ```
+
+* `checkins` => This endpoint allows a user to check-in at a certain room inside
+  the database with a `room_id` and `user_id`. The JSON object sent must be of
+  the type:
+
+  ```json
+  {
+    "user_id": "2",
+    "room_id": "2448131363664"
+  }
+  ```
+
+  * 400 Bad Request => One or more of the required parameters are missing.
+  * 500 Internal Server Error => Database Error
+  * 404 Not Found => The `user_id` or `room_id` isn't present in the database.
+  * 422 Unprocessable Entity => The `user_id` is already checked-in into the
+    room, the room is full or the room doesn't exist.
+  * 200 Ok => Returns a JSON object of the type:
+
+  <!-- este id é mesmo necessário? -->
+  ```json
+  {
+    "id": 5,
+    "user_id": 2,
+    "room_id": 2448131363664
+  }
+  ```
+
+
+## DELETE
+* `checkins` => This endpoint allows a user to check-out of a certain room
+  inside the database with a `room_id` and `user_id`. The JSON object to be sent
+  is the same as the one in `POST checkins`.
+
+  * 400 Bad Request => One or more of the required parameters are missing.
+  * 500 Internal Server Error => Database error.
+  * 404 Not Found => The requested `user_id`, `room_id` pair to be deleted
+  doesn't exist.
+  * 204 No Content => No body is returned.

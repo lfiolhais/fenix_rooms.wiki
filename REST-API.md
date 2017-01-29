@@ -188,7 +188,6 @@ following JSON object:
   ```json
   [
     {
-      "id": 1,
       "location": "F2",
       "capacity": 66,
       "fill": 0,
@@ -239,6 +238,24 @@ following JSON object:
   * 200 Ok => Returns the same type of JSON object as the endpoint
   `id/<id:int>`.
 
+* `check_in/<room_id:int>` => Gets the users JSON object checked in at the
+  specified `room_id`, the same `id` given by the `FenixEDU` API.
+  * 503 Service Unavailable => The database didn't manage to process the
+  request.
+  * 404 Not Found => The provided `room_id` isn't in the database.
+  * 500 Internal Server Error => The GET request fails or reading the message
+  body fails.
+  * 200 Ok => Returns a JSON object of the type:
+
+  ```json
+  {
+     "users": [
+        "username1",
+        "username2"
+     ]
+  }
+  ```
+
 ## POST<a name="post-server"/>
 * `create_user` => The endpoint creates a user in the database with the provided
   `username` in the body. The request to the server must be a JSON object of the
@@ -253,8 +270,19 @@ following JSON object:
   * 400 Bad Request => The `username` wasn't sent.
   * 500 Internal Server Error => The POST request fails or reading the body
   fails.
-  * 422 Unprocessable Entity => The `username` is already present in the
-  database.
+  * 409 Conflict => The `username` is already present in the database. The JSON
+    object returned is of the type:
+
+  ```json
+  {
+    "error": "user already exists",
+    "user": {
+      "id": 4,
+      "username": "John"
+    }
+  }
+  ```
+
   * 503 Service Unavailable => The database didn't manage to process the
   request.
   * 200 Ok => Returns a JSON object of the type:
@@ -291,14 +319,12 @@ following JSON object:
   request.
   * 404 Not Found => The given `fenix_id` isn't a room or doesn't exist in the
   `FenixEDU` database.
-  * 422 Unprocessable Entity => The room specified by `fenix_id` already exists
+  * 409 Conflict => The room specified by `fenix_id` already exists
     in the database.
   * 200 Ok => Returns a JSON object of the type:
 
-  <!-- este id é mesmo necessário? -->
  ```json
  {
-    "id": 3,
     "location": "FA2",
     "capacity": 0,
     "fill": 0,
@@ -322,14 +348,11 @@ following JSON object:
   fails.
   * 404 Not Found => The `user_id` or `room_id` isn't present in the database.
   * 503 Service Unavailable => The database can't process the request.
-  * 422 Unprocessable Entity => The `user_id` is already checked-in into the
-    room.
+  * 409 Conflict => The `user_id` is already checked-in into the room.
   * 200 Ok => Returns a JSON object of the type:
 
-  <!-- este id é mesmo necessário? -->
   ```json
   {
-    "id": 5,
     "user_id": 2,
     "room_id": 2448131363664
   }
@@ -349,14 +372,9 @@ following JSON object:
   * 200 Ok => No body is returned.
 
 # Database
-<!-- LF: não esquecer que só estou a descrever o error handling do servidor por
-  exemplo se for enviado uma string em vez de um número no post request é da
-  responsabilidade da BD de verfificar se o conteúdo que foi enviado está
-  correcto -->
-
-  The database provides endpoints to create users, rooms, and perform
-  check-ins/outs. All error responses (non 200 Ok) are sent using the
-  appropriate error code and the following JSON object:
+The database provides endpoints to create users, rooms, and perform
+check-ins/outs. All error responses (non 200 Ok) are sent using the appropriate
+error code and the following JSON object:
 
   ```json
   {
@@ -372,7 +390,6 @@ following JSON object:
   ```json
   [
     {
-      "id": 1,
       "location": "F2",
       "capacity": 66,
       "fill": 0,
@@ -386,6 +403,8 @@ following JSON object:
   the parameter `fill` shows the number of students currently checked-in in the
   room and `fenix-id` has the room unique identifier.
 
+* `checkins/<room_id:int>` =>
+
 ## POST<a name="post-db"/>
 * `users` => Creates a user in the database. The JSON object that should be sent
   is:
@@ -398,7 +417,19 @@ following JSON object:
 
   * 500 Internal Server Error => Database error
   * 400 Bad Request => `username` parameter wasn't sent
-  * 422 Unprocessable Entity => Username already exists
+  * 409 Conflict => Username already exists. The JSON object returned is of the
+    type:
+
+  ```json
+  {
+    "error": "user already exists",
+    "user": {
+      "id": 4,
+      "username": "John"
+    }
+  }
+  ```
+
   * 200 Ok => Returns an object of the type:
 
   ```json
@@ -422,19 +453,17 @@ following JSON object:
 
   * 500 Internal Server Error => Database error
   * 400 Bad Request => one or more parameters weren't sent
-  * 422 Unprocessable Entity => `fenix_id` already exists
+  * 409 Conflict => `fenix_id` already exists
   * 200 Ok => Returns an object of the type:
 
-  <!-- este id é mesmo necessário? -->
   ```json
   {
-      "id": 3,
       "location": "FA2",
       "capacity": 0,
       "fill": 0,
       "fenix_id": 2448131363666
-    }
-    ```
+  }
+  ```
 
 * `checkins` => This endpoint allows a user to check-in at a certain room inside
   the database with a `room_id` and `user_id`. The JSON object sent must be of
@@ -450,14 +479,12 @@ following JSON object:
   * 400 Bad Request => One or more of the required parameters are missing.
   * 500 Internal Server Error => Database Error
   * 404 Not Found => The `user_id` or `room_id` isn't present in the database.
-  * 422 Unprocessable Entity => The `user_id` is already checked-in into the
-    room, the room is full or the room doesn't exist.
+  * 409 Conflict => The `user_id` is already checked-in into the room, the room
+    is full or the room doesn't exist.
   * 200 Ok => Returns a JSON object of the type:
 
-  <!-- este id é mesmo necessário? -->
   ```json
   {
-    "id": 5,
     "user_id": 2,
     "room_id": 2448131363664
   }

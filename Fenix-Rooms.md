@@ -22,7 +22,7 @@ the server, which is stateless, and the data logic is in the database server.
 
 # User Interface
 
-For the User Interface we have used the standard in web development, HTML, CSS and Javascript. Our client has 4 pages that can be used and we will describe them below.
+For the User Interface we have used the standard in web development, HTML, CSS and Javascript. Our client has four pages that can be used and we will describe them below.
 
 ## Browser & Client
 

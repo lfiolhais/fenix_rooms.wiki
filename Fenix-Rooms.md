@@ -26,7 +26,7 @@ For the User Interface we have used the standard in web development, HTML, CSS a
 
 ## Browser & Client
 
-Our client consists of four web pages: a login page, a admin page, a checkin page and a checkout page. In a quick analysis we can see the simple logic in the picture below. We will make use of cookies in order to pass parameters to different pages.
+Our client consists of four web pages: a login page, a admin page, a checkin page and a checkout page. In a quick analysis we can see the simple logic in full website page. We will make use of cookies in order to pass parameters to different pages.
 
 ![Full Website page](full_site.png)
 
@@ -38,12 +38,12 @@ The admin page is where an administrator will be able to make rooms available to
 
 ![Admin page](admin.png)
 
-Upon reaching this page we make sure that the user passed through the login system by checking the contents of the cookie. If this cookie has a parameter `userId` then we consider it valid and will allow the user to try to check into a room (at the database level we will confirm this when receiving the request).
+Upon reaching the checkin page we make sure that the user passed through the login system by checking the contents of the cookie. If this cookie has a parameter `userId` then we consider it valid and will allow the user to try to check into a room (at the database level we will confirm this when receiving the request).
 
 As the page is loading we will perform a GET request to the server on the `api/rooms` endpoint that will return the rooms the admin has made available. We present them to the user with the help of html radio buttons, here we also provide the information of the occupation percentage for every room. After the user selects a room he can click on the check in button in order to proceed with the check in. We send a POST request to the endpoint `api/check_in` If both the `user_id`, `room_id` are valid and the room still has space then the user will be able to check into the room. We also set the cookie `roomId` parameter so that we can later checkout a user and know if he has checked in or not.
 
 ![CheckIn page](checkin.png)
 
-In this page we present the usernames of the users that are checked in to the same room as the user. We also have a button that upon clicking will send a DELETE request to the `api/check_out` end point.
+In the checkout page we present the usernames of the users that are checked in to the same room as the user. We also have a button that upon clicking will send a DELETE request to the `api/check_out` end point.
 
 ![Checkout page](checkout.png)

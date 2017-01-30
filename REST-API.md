@@ -407,7 +407,7 @@ error code and the following JSON object:
     the parameter `fill` shows the number of students currently checked-in in the
     room and `fenix-id` has the room unique identifier.
 
-* `checkins/<room_id:int>` =>
+* `checkins/<room_id:int>` => Gets the users checked in at `room_id`.
 
 ### POST<a name="post-db"/>
 * `users` => Creates a user in the database. The JSON object that should be sent

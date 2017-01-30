@@ -26,9 +26,9 @@ threads is set by the amount of available cores.
 <!-- TODO: The client is implemented using Hyper to perform REST calls. -->
 
 # Browser
-The browser code is written in JavaScript. We'll make special use
+The browser code is written in JavaScript. The only special point worth mentioning is that we'll make special use
 of [Ajax](https://developer.mozilla.org/en-US/docs/AJAX) in order to make
-requests to the server.
+requests to the server and the JSON library to process it.
 
 # Database
 The database is written using [Ruby](https://www.ruby-lang.org/en/)

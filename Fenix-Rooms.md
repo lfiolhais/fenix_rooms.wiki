@@ -27,7 +27,7 @@ below.
 
 ## Browser
 The client consists of four web pages: a login page, an admin page, a checkin
-page and a checkout page (Figure 1). Cookies are used in order to pass
+page and a checkout page (Figure 2). Cookies are used in order to pass
 parameters to different pages.
 
 ![Full Website page](full_site.png)

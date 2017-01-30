@@ -42,7 +42,8 @@ $ git clone https://github.com/FranciscoMLeal/asint-ruby.git && \
 cd asint-ruby && bundle install
 ```
 
-To run the server
+To run the server just use the server option for the rails command. This will
+create a local running server using Puma on the port 3000 (by default).
 
 ```
 $ rails server

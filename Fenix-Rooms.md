@@ -55,7 +55,7 @@ the admin can make available.
 
 ![Admin page](admin.png)
 
-Upon reaching this page it is asserted that the user passed through the login
+Upon reaching the checkin page it is asserted that the user passed through the login
 system by checking the contents of the cookie. If this cookie has a parameter
 `userId` then it is considered valid and will allow the user to try to check
 into a room (at the database level the verification is performed when receiving
@@ -73,7 +73,7 @@ he has checked in or not.
 
 ![CheckIn page](checkin.png)
 
-In this page the usernames of the users that are checked into the same room as
+In the checkout page the usernames of the users that are checked into the same room as
 the user are presented. A button is available that, upon clicking, will send a
 DELETE request to the `api/check_out` end point, thus performing a check-out.
 

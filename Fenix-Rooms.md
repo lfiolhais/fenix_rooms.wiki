@@ -26,7 +26,7 @@ For the User Interface we have used the standard in web development, HTML, CSS a
 
 ## Browser & Client
 
-![Full Website page](full_website.png)
+![Full Website page](full_site.png)
 
 The index or root page is the page to ask for a Login
 ![Login page](login.png)

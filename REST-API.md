@@ -407,7 +407,20 @@ error code and the following JSON object:
     the parameter `fill` shows the number of students currently checked-in in the
     room and `fenix-id` has the room unique identifier.
 
-* `checkins/<room_id:int>` => Gets the users checked in at `room_id`.
+* `checkins/<room_id:int>` => Gets the users JSON object checked in at the
+  specified `room_id`, the same `id` given by the `FenixEDU` API.
+    * 404 Not Found => The provided `room_id` wasn't found.
+    * 500 Internal Server Error => Database error.
+    * 200 Ok => Returns a JSON object of the type:
+
+    ```json
+    {
+        "users": [
+          "username1",
+          "username2"
+        ]
+    }
+    ```
 
 ### POST<a name="post-db"/>
 * `users` => Creates a user in the database. The JSON object that should be sent

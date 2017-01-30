@@ -24,4 +24,12 @@ the server, which is stateless, and the data logic is in the database server.
 
 ## Browser
 
+![Login page](login.png)
+
+![Admin page](admin.png)
+
+![CheckIn page](checkin.png)
+
+![Checkout page](checkout.png)
+
 ## Client

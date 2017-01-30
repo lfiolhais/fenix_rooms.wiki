@@ -1,6 +1,8 @@
 1. [Fenix Rooms](Fenix-Rooms)
     1. [Introduction](Fenix-Rooms#introduction)
     2. [System Architecture](Fenix-Rooms#system-architecture)
+    3. [User Interface](Fenix-Rooms#user-interface)
+        1. [Browser](Fenix-Rooms#browser)
 2. [REST API](REST-API)
     1. [FenixEDU Spaces API](REST-API#fenixedu-spaces-api)
     2. [Server](REST-API#server)

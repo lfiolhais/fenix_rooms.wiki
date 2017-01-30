@@ -500,8 +500,8 @@ error code and the following JSON object:
   inside the database with a `room_id` and `user_id`. The JSON object to be sent
   is the same as the one in `POST checkins`.
 
-  * 400 Bad Request => One or more of the required parameters are missing.
-  * 500 Internal Server Error => Database error.
-  * 404 Not Found => The requested `user_id`, `room_id` pair to be deleted
-  doesn't exist.
-  * 204 No Content => No body is returned.
+    * 400 Bad Request => One or more of the required parameters are missing.
+    * 500 Internal Server Error => Database error.
+    * 404 Not Found => The requested `user_id`, `room_id` pair to be deleted
+    doesn't exist.
+    * 204 No Content => No body is returned.

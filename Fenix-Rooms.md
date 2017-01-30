@@ -22,8 +22,13 @@ the server, which is stateless, and the data logic is in the database server.
 
 # User Interface
 
-## Browser
+For the User Interface we have used the standard in web development, HTML, CSS and Javascript. Our client has 4 pages that can be used and we will describe them below.
 
+## Browser & Client
+
+![Full Website page](full_website.png)
+
+The index or root page is the page to ask for a Login
 ![Login page](login.png)
 
 ![Admin page](admin.png)
@@ -31,5 +36,3 @@ the server, which is stateless, and the data logic is in the database server.
 ![CheckIn page](checkin.png)
 
 ![Checkout page](checkout.png)
-
-## Client

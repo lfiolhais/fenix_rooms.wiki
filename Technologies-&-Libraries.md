@@ -1,12 +1,12 @@
+# Technologies & Libraries
 This section describes and justifies the libraries and programming languages
 used in this project.
 
-# Server/Client
-The server and client are written in [Rust](http://rust-lang.org/). Rust is a
-systems programming language with a focus on safety and speed. Using Rust to
-write the server allows us to guarantee its correct behaviour in a high
-concurrency environment. As a result, there are no race conditions or
-segmentation faults.
+## Server
+The server is written in [Rust](http://rust-lang.org/). Rust is a systems
+programming language with a focus on safety and speed. Using Rust to write the
+server allows us to guarantee its correct behaviour in a high concurrency
+environment. As a result, there are no race conditions or segmentation faults.
 
 The server is implemented
 using
@@ -30,7 +30,7 @@ The browser code is written in JavaScript. The only special point worth mentioni
 of [Ajax](https://developer.mozilla.org/en-US/docs/AJAX) in order to make
 requests to the server and the JSON library to process it.
 
-# Database
+## Database
 The database is written using [Ruby](https://www.ruby-lang.org/en/)
 and [PostgreSQL](https://www.postgresql.org/). Ruby is a dynamic, reflective,
 object-oriented, general-purpose programming language, it is also open-sourced.

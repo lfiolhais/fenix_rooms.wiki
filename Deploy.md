@@ -1,17 +1,19 @@
+# Deploy
 This section describes how you can deploy all the necessary components for the
 Fenix Rooms web service locally or in the cloud
 using [Heroku](https://www.heroku.com/).
 
-# Local
+## Local
 This subsection describes steps to build and run the server and database locally.
 
-## Server<a name="server-local"/>
+### Server<a name="server-local"/>
 To build and use the server locally Rust needs to installed. To install Rust run
 ```
 curl https://sh.rustup.rs -sSf | sh
 ```
 
 The following tools will be installed:
+
 * `rustup` => manager of Rust versions (stable, beta and nightly),
 * `rustc` => Rust compiler,
 * `cargo` => Rust build tool.
@@ -29,8 +31,10 @@ the server run `cargo build` and to execute it run `cargo run`. The server will
 start on address `127.0.0.1` on port `8080`. To generate the documentation
 locally run `cargo docs --no-deps`.
 
-## Database<a name="database-local"/>
-To build and use the database locally you have to install ruby, you can do so by following the installation process at the [ruby](https://www.ruby-lang.org/en/downloads/) official page.
+### Database<a name="database-local"/>
+To build and use the database locally you have to install ruby, you can do so by
+following the installation process at
+the [ruby](https://www.ruby-lang.org/en/downloads/) official page.
 
 Afterwards all you have to do is clone the repository and install the required gems.
 ```
@@ -47,11 +51,11 @@ To run the server locally all you have to do is
 rails server
 ```
 
-# Cloud
+## Cloud
 This subsection describes steps to deploy the server and database in the cloud
 using Heroku.
 
-## Server<a name="server-cloud"/>
+### Server<a name="server-cloud"/>
 The server is implemented in Rust and deployed in Heroku. To deploy the server
 follow these steps:
 
@@ -82,8 +86,9 @@ $ heroku create --buildpack https://github.com/emk/heroku-buildpack-rust.git
 $ git push heroku master
 ```
 
-## Database<a name="database-cloud"/>
-Assuming that you have already cloned the database repository and installed the heroku CLI as it was mentioned in the previous steps, all you have to do is.
+### Database<a name="database-cloud"/>
+Assuming that you have already cloned the database repository and installed the
+heroku CLI as it was mentioned in the previous steps, all you have to do is.
 
 ```
 $ heroku create

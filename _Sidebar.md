@@ -1,3 +1,4 @@
+# Index
 1. [Fenix Rooms](Fenix-Rooms)
     1. [Introduction](Fenix-Rooms#introduction)
     2. [System Architecture](Fenix-Rooms#system-architecture)
